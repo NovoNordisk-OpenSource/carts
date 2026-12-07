@@ -5,6 +5,12 @@
 # rhub::rhub_setup()
 #
 # It is unlikely that you need to modify this file manually.
+#
+# NOTE: The NovoNordisk-OpenSource org requires *all* actions, including the
+# ones used internally by composite actions, to be pinned to a full-length
+# commit SHA. r-hub/actions only pins its nested actions from v1.8.1 onwards,
+# so keep the SHAs below on such a release (Dependabot bumps them). If this
+# file is regenerated with rhub::rhub_setup(), re-pin the `@v1` references.
 
 name: R-hub
 run-name: "${{ github.event.inputs.id }}: ${{ github.event.inputs.name || format('Manually run by {0}', github.triggering_actor) }}"
@@ -36,7 +42,7 @@ jobs:
 
     steps:
     # NO NEED TO CHECKOUT HERE
-    - uses: r-hub/actions/setup@cf6c8eff3145ef225104294e6b0c023de4bba9c6 # v1
+    - uses: r-hub/actions/setup@b615722f07e2d920c31552d54d350d5e60ac43f6 # v1.8.3
       with:
         config: ${{ github.event.inputs.config }}
       id: rhub-setup
@@ -54,16 +60,16 @@ jobs:
       image: ${{ matrix.config.container }}
 
     steps:
-      - uses: r-hub/actions/checkout@cf6c8eff3145ef225104294e6b0c023de4bba9c6 # v1
-      - uses: r-hub/actions/platform-info@cf6c8eff3145ef225104294e6b0c023de4bba9c6 # v1
+      - uses: r-hub/actions/checkout@b615722f07e2d920c31552d54d350d5e60ac43f6 # v1.8.3
+      - uses: r-hub/actions/platform-info@b615722f07e2d920c31552d54d350d5e60ac43f6 # v1.8.3
         with:
           token: ${{ secrets.RHUB_TOKEN }}
           job-config: ${{ matrix.config.job-config }}
-      - uses: r-hub/actions/setup-deps@cf6c8eff3145ef225104294e6b0c023de4bba9c6 # v1
+      - uses: r-hub/actions/setup-deps@b615722f07e2d920c31552d54d350d5e60ac43f6 # v1.8.3
         with:
           token: ${{ secrets.RHUB_TOKEN }}
           job-config: ${{ matrix.config.job-config }}
-      - uses: r-hub/actions/run-check@cf6c8eff3145ef225104294e6b0c023de4bba9c6 # v1
+      - uses: r-hub/actions/run-check@b615722f07e2d920c31552d54d350d5e60ac43f6 # v1.8.3
         with:
           token: ${{ secrets.RHUB_TOKEN }}
           job-config: ${{ matrix.config.job-config }}
@@ -79,20 +85,20 @@ jobs:
         config: ${{ fromJson(needs.setup.outputs.platforms) }}
 
     steps:
-      - uses: r-hub/actions/checkout@cf6c8eff3145ef225104294e6b0c023de4bba9c6 # v1
-      - uses: r-hub/actions/setup-r@cf6c8eff3145ef225104294e6b0c023de4bba9c6 # v1
+      - uses: r-hub/actions/checkout@b615722f07e2d920c31552d54d350d5e60ac43f6 # v1.8.3
+      - uses: r-hub/actions/setup-r@b615722f07e2d920c31552d54d350d5e60ac43f6 # v1.8.3
         with:
           job-config: ${{ matrix.config.job-config }}
           token: ${{ secrets.RHUB_TOKEN }}
-      - uses: r-hub/actions/platform-info@cf6c8eff3145ef225104294e6b0c023de4bba9c6 # v1
+      - uses: r-hub/actions/platform-info@b615722f07e2d920c31552d54d350d5e60ac43f6 # v1.8.3
         with:
           token: ${{ secrets.RHUB_TOKEN }}
           job-config: ${{ matrix.config.job-config }}
-      - uses: r-hub/actions/setup-deps@cf6c8eff3145ef225104294e6b0c023de4bba9c6 # v1
+      - uses: r-hub/actions/setup-deps@b615722f07e2d920c31552d54d350d5e60ac43f6 # v1.8.3
         with:
           job-config: ${{ matrix.config.job-config }}
           token: ${{ secrets.RHUB_TOKEN }}
-      - uses: r-hub/actions/run-check@cf6c8eff3145ef225104294e6b0c023de4bba9c6 # v1
+      - uses: r-hub/actions/run-check@b615722f07e2d920c31552d54d350d5e60ac43f6 # v1.8.3
         with:
           job-config: ${{ matrix.config.job-config }}
           token: ${{ secrets.RHUB_TOKEN }}
