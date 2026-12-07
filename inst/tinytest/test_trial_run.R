@@ -11,10 +11,11 @@ test_trial_print <- function() {
   trial$args_model(sd = 2)
   trial$args_summary(level = 0.025)
 
-  # trial info, parameters and summary args are printed
+  # trial info, parameters and summary args are printed. Note that str()
+  # no longer prepends a space to its output since R-devel r90805
   expect_stdout(print(trial), "Some trial info")
-  expect_stdout(print(trial), "sd:  num 2")
-  expect_stdout(print(trial), "level:  num 0.025")
+  expect_stdout(print(trial), "sd:\\s+num 2")
+  expect_stdout(print(trial), "level:\\s+num 0.025")
 
   # covariates, outcome and exclusion model are printed
   expect_stdout(print(trial), "Outcome:\n function \\(data, sd = 1, ...\\)")
